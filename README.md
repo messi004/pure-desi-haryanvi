@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pure Desi Haryanvi
 
-## Getting Started
+Pure Desi Haryanvi is a professional music production studio and publishing platform dedicated to creating and promoting original Desi and Haryanvi music. 
 
-First, run the development server:
+This repository contains the full source code for the public-facing website and the secure administrative dashboard built to manage studio bookings, demo submissions, and new music releases.
 
+## 🚀 Key Features
+
+### Public Website
+- **Modern & Responsive Design:** Built with Next.js and Tailwind CSS with a dark, premium aesthetic.
+- **Music Releases:** Display a catalog of released tracks, including album art, artist names, and direct links to Spotify, Apple Music, and YouTube.
+- **Studio Services:** Information on audio production, mixing, mastering, and video production services.
+- **Demo Submissions:** A dedicated portal for upcoming artists to send their demos directly to the studio.
+- **Contact Integration:** Easy-to-use forms for general inquiries and studio bookings.
+
+### Admin Dashboard (Protected by NextAuth.js)
+- **Manage Releases:** Add, edit, and feature new music releases. Upload cover images directly, which are stored securely in the database.
+- **Review Submissions:** Track and review song submissions from aspiring artists.
+- **Handle Inquiries:** View and manage messages from the contact forms.
+- **Secure Settings:** Admins can securely change their login credentials (email and `bcrypt`-hashed passwords) in the account settings.
+
+## 💻 Tech Stack
+
+- **Framework:** [Next.js 15+](https://nextjs.org/) (App Router)
+- **Language:** [TypeScript](https://www.typescriptlang.org/)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
+- **Database:** PostgreSQL (Hosted on [Neon](https://neon.tech/))
+- **ORM:** [Prisma](https://www.prisma.io/)
+- **Authentication:** [NextAuth.js](https://next-auth.js.org/)
+- **Icons:** [Lucide React](https://lucide.dev/) & [react-icons](https://react-icons.github.io/react-icons/)
+
+## 🛠️ Getting Started
+
+### Prerequisites
+
+Ensure you have [Node.js](https://nodejs.org/) installed along with `npm`, `yarn`, or `pnpm`. You also need a PostgreSQL database.
+
+### Installation
+
+1. Clone the repository and install dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Set up your environment variables. Create a `.env` file in the root directory:
+```env
+DATABASE_URL="postgresql://user:password@host:port/database"
+NEXTAUTH_SECRET="your_secure_random_string"
+NEXTAUTH_URL="http://localhost:3000"
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Initialize the Prisma database schema:
+```bash
+npx prisma generate
+npx prisma db push
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Start the development server:
+```bash
+npm run dev
+```
 
-## Learn More
+The application will be available at [http://localhost:3000](http://localhost:3000).
 
-To learn more about Next.js, take a look at the following resources:
+## 🛡️ Default Admin Credentials
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+When the database is empty, logging in with the following default credentials will automatically create the initial Super Admin account:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Email:** `admin@puredesiharyanavi.com`
+- **Password:** `admin123`
 
-## Deploy on Vercel
+*Note: It is highly recommended to change these credentials via the Admin Settings page immediately after your first login.*
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📄 License & Copyright
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+&copy; Pure Desi Haryanvi. All rights reserved. 
+Content ID and copyright protection are strictly enforced for our affiliated artists. Unauthorized re-uploading of the protected catalog is strictly prohibited.
+
+---
+
+<p align="center">
+  
+  <br/>
+  <sub>Design & Development by <a href="https://messidev.vercel.app/">Messi</a></sub>
+</p>

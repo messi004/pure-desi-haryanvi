@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String?
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Release {
+  id          String   @id @default(cuid())
+  title       String
+  artist      String
+  genre       String?
+  spotifyUrl  String?
+  youtubeUrl  String?
+  appleUrl    String?
+  coverImage  Bytes?   // Image stored in binary format
+  isFeatured  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Submission {
+  id          String   @id @default(cuid())
+  name        String
+  phone       String
+  email       String
+  socialLinks String?  // e.g. Instagram URL
+  demoLink    String
+  status      String   @default("Pending") // Pending, Under Review, Approved, Rejected
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Inquiry {
+  id          String   @id @default(cuid())
+  name        String
+  email       String
+  phone       String?
+  queryType   String   // Studio Booking, Publishing doubt, General Enquiry
+  message     String
+  isRead      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
